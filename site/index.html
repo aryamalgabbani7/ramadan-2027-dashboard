@@ -120,7 +120,7 @@ wkCreated:"Each week: planned vs created",wkLaunched:"Each week: planned launche
 steps:"Each step: planned vs actual days",stepsSub:"Calendar days. Waiting = started the step, not finished yet, not canceled.",defs:"Definitions",
 aya:"By AYA",sup:"By Supplier",plan:"Planned",fcst:"Forecast",fAya:"Forecast By AYA",fSup:"Forecast By Supplier",actual:"Actual",today:"Today",dueTick:"Due by today",
 target:"Target",w12:(a,b)=>`Wave 1 ${a} · Wave 2 ${b}`,createdK:"Created",dueNow:"due by now",launchedK:"Launched",behind:"Behind on creation",ahead:"Ahead on creation",
-sheetOld:"Targets: the target sheet could not be read on this refresh, so the last saved targets are shown.",tSheet:"targets from the sheet",last:"Last refreshed",ago:m=>m<1?"just now":m<60?`${m} min ago`:`${Math.floor(m/60)} h ${m%60} min ago`,every:"updates every 15 min",reload:"Refresh",reloading:"Refreshing…",fresh:"Up to date",f11:"Live by 11 Jan if we stop creating today",f7:"Live by 7 Feb if we stop creating today",of:"of",planned:"planned",w1note:"wave 1",canceled:"Canceled",asof:"Data as of",refreshed:"from Collection Studio",
+sheetOld:"Targets: the target sheet could not be read on this refresh, so the last saved targets are shown.",tSheet:"targets from the sheet",last:"Last refreshed",fcstStop:"Forecast if we stop creating today",ago:m=>m<1?"just now":m<60?`${m} min ago`:`${Math.floor(m/60)} h ${m%60} min ago`,every:"updates every 15 min",reload:"Refresh",reloading:"Refreshing…",fresh:"Up to date",f11:"Live by 11 Jan if we stop creating today",f7:"Live by 7 Feb if we stop creating today",of:"of",planned:"planned",w1note:"wave 1",canceled:"Canceled",asof:"Data as of",refreshed:"from Collection Studio",
 verdict:(c,dc,l,dl,f,pf)=>`Created ${c} of ${dc} due by today. Launched ${l} of ${dl} due. If we stop creating today, ${f} go live by 11 Jan (plan ${pf}).`,
 stepN:["Created → sample approved","Approved → FB requested","FB requested → FB ordered","FB ordered → FB received"],
 plannedD:"Planned days",finished:"Finished avg",waiting:"Waiting avg",longest:"Longest wait",over:"over plan",none:"—",d:"d",
@@ -139,7 +139,7 @@ wkCreated:"كل أسبوع: المخطط مقابل المُنشأ",wkLaunched:"
 steps:"كل خطوة: الأيام المخططة مقابل الفعلية",stepsSub:"أيام تقويمية. الانتظار = بدأت الخطوة ولم تنتهِ ولم تُلغَ.",defs:"التعريفات",
 aya:"إنتاج AYA",sup:"إنتاج المورد",plan:"المخطط",fcst:"المتوقع",fAya:"متوقع AYA",fSup:"متوقع المورد",actual:"الفعلي",today:"اليوم",dueTick:"المستحق حتى اليوم",
 target:"المستهدف",w12:(a,b)=>`الموجة ١: ${a} · الموجة ٢: ${b}`,createdK:"المُنشأ",dueNow:"المستحق حتى الآن",launchedK:"المُطلق",behind:"متأخر في الإنشاء",ahead:"متقدم في الإنشاء",
-sheetOld:"الأهداف: تعذّرت قراءة ورقة الأهداف في هذا التحديث، فتُعرض آخر أهداف محفوظة.",tSheet:"الأهداف من الورقة",last:"آخر تحديث",ago:m=>m<1?"الآن":m<60?`قبل ${m} دقيقة`:`قبل ${Math.floor(m/60)} س ${m%60} د`,every:"يتحدّث كل ١٥ دقيقة",reload:"تحديث",reloading:"جارٍ التحديث…",fresh:"محدّث",f11:"المُطلق بحلول ١١ يناير إذا توقف الإنشاء اليوم",f7:"المُطلق بحلول ٧ فبراير إذا توقف الإنشاء اليوم",of:"من",planned:"مخطط",w1note:"الموجة ١",canceled:"ملغي",asof:"البيانات حتى",refreshed:"من Collection Studio",
+sheetOld:"الأهداف: تعذّرت قراءة ورقة الأهداف في هذا التحديث، فتُعرض آخر أهداف محفوظة.",tSheet:"الأهداف من الورقة",last:"آخر تحديث",fcstStop:"المتوقع إذا توقف الإنشاء اليوم",ago:m=>m<1?"الآن":m<60?`قبل ${m} دقيقة`:`قبل ${Math.floor(m/60)} س ${m%60} د`,every:"يتحدّث كل ١٥ دقيقة",reload:"تحديث",reloading:"جارٍ التحديث…",fresh:"محدّث",f11:"المُطلق بحلول ١١ يناير إذا توقف الإنشاء اليوم",f7:"المُطلق بحلول ٧ فبراير إذا توقف الإنشاء اليوم",of:"من",planned:"مخطط",w1note:"الموجة ١",canceled:"ملغي",asof:"البيانات حتى",refreshed:"من Collection Studio",
 verdict:(c,dc,l,dl,f,pf)=>`أُنشئ ${c} من ${dc} مستحقة حتى اليوم. أُطلق ${l} من ${dl} مستحقة. إذا توقف الإنشاء اليوم، يُطلق ${f} بحلول ١١ يناير (المخطط ${pf}).`,
 stepN:["الإنشاء ← اعتماد العينة","الاعتماد ← طلب الشراء الأول","طلب الشراء الأول ← أمر الشراء","أمر الشراء ← استلام الشراء الأول"],
 plannedD:"الأيام المخططة",finished:"متوسط المنتهي",waiting:"متوسط الانتظار",longest:"أطول انتظار",over:"تجاوز الخطة",none:"—",d:"ي",
@@ -206,7 +206,7 @@ function render(){
   $("kpis").innerHTML=k.map(r=>`<div class="card kpi"><div class="l">${esc(r[0])}</div><div class="v num ${r[3]}">${r[1]}</div><div class="s">${esc(r[2])}</div></div>`).join("");
   const lg=items=>items.map(([c,l,dash])=>`<span><i class="${dash?"dash":""}" style="${dash?"":"background:"+c}"></i>${esc(l)}</span>`).join("");
   $("leg1").innerHTML=mode==="day"?lg([["var(--plan)",t("plan")],["var(--aya)",t("aya")],["var(--sup)",t("sup")],["var(--ayaF)",t("fAya")],["var(--supF)",t("fSup")]])
-    :lg([["",t("plan"),1],["var(--ink)",t("actual")],["var(--late)",t("fcst")]]);
+    :lg([["",t("plan"),1],["var(--ink)",t("actual")],["var(--late)",t("fcstStop")]]);
   $("leg2").innerHTML=lg([["var(--plan)",t("plan")],["var(--aya)",t("aya")],["var(--sup)",t("sup")]]);
   $("leg3").innerHTML=lg([["var(--plan)",t("plan")],["var(--aya)",t("aya")],["var(--sup)",t("sup")],["var(--ayaF)",t("fAya")],["var(--supF)",t("fSup")]]);
   $("leg4").innerHTML=lg([["var(--aya)",t("aya")],["var(--sup)",t("sup")],["var(--ink)",t("dueTick")]]);
@@ -264,7 +264,10 @@ function dayChart(id,kind){
     g+=yAxis(f,max);const Y=v=>f.m.t+f.ih-f.ih*v/max,X=i=>xs(i)+f.iw/n/2;
     const path=(a,st)=>{let p="";a.forEach((v,i)=>{if(v==null)return;p+=(p?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)});return `<path d="${p}" fill="none" ${st}/>`};
     g+=path(cp,`stroke="var(--pline)" stroke-width="2" stroke-dasharray="5 4"`);
-    if(kind==="l")g+=path(fcLine,`stroke="var(--late)" stroke-width="2" stroke-dasharray="5 4"`);
+    if(kind==="l"){g+=path(fcLine,`stroke="var(--late)" stroke-width="2.5" stroke-dasharray="6 4"`);
+      const lv=fcLine[n-1],pv=cp[n-1];
+      if(lv!=null)g+=`<text x="${f.rtl?X(n-1)+4:X(n-1)-4}" y="${Y(lv)-6}" text-anchor="end" style="fill:var(--late);font-size:12px;font-weight:600" direction="${f.rtl?"rtl":"ltr"}">${esc(t("fcstStop"))}: ${nf(lv)}</text>`;
+      g+=`<text x="${f.rtl?X(n-1)+4:X(n-1)-4}" y="${Y(pv)-6}" text-anchor="end" class="ax" style="font-size:12px" direction="${f.rtl?"rtl":"ltr"}">${esc(t("plan"))}: ${nf(pv)}</text>`}
     g+=path(actLine,`stroke="var(--ink)" stroke-width="2.5"`);
     if(x.ti>=0){const i=x.ti;g+=`<circle cx="${X(i)}" cy="${Y(ca[i])}" r="4.5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>`}
   }
