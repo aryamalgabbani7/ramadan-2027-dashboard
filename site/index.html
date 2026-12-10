@@ -81,8 +81,7 @@ details li{margin:4px 0}.src{font-size:13px;color:var(--mut)}
 <section class="kpis" id="kpis"></section>
 
 <section class="card" id="daily">
-  <div class="head"><h2 data-t="daily">Day by day, 6 Dec to 8 Feb</h2>
-    <div class="tog" id="mode"><button data-m="day" aria-pressed="true" data-t="eachDay">Each day</button><button data-m="cum" aria-pressed="false" data-t="running">Running total</button></div></div>
+  <div class="head"><h2 data-t="daily">Running total, 6 Dec to 8 Feb</h2></div>
   <div class="legend" id="leg1"></div>
   <h2 style="margin-top:6px" data-t="created">Created</h2>
   <div class="fig" id="fCreated" style="height:270px"><svg data-top="36"></svg></div>
@@ -115,7 +114,7 @@ details li{margin:4px 0}.src{font-size:13px;color:var(--mut)}
 
 <script>
 {
-const T={en:{title:"Ramadan 2027 launches",daily:"Day by day, 6 Dec to 8 Feb",eachDay:"Each day",running:"Running total",created:"Created",launched:"Launched (live on the site)",
+const T={en:{title:"Ramadan 2027 launches",daily:"Running total, 6 Dec to 8 Feb",eachDay:"Each day",running:"Running total",created:"Created",launched:"Launched (live on the site)",
 wkCreated:"Each week: planned vs created",wkLaunched:"Each week: planned launches vs launched + forecast",designers:"Each designer: created vs target to date",
 steps:"Each step: planned vs actual days",stepsSub:"Calendar days. Waiting = started the step, not finished yet, not canceled.",defs:"Definitions",
 aya:"By AYA",sup:"By Supplier",plan:"Planned",fcst:"Forecast",fAya:"Forecast By AYA",fSup:"Forecast By Supplier",actual:"Actual",today:"Today",dueTick:"Due by today",
@@ -134,7 +133,7 @@ defs_:d=>[`Counted designs: every design in the Collection Studio (CT) collectio
 `Forecast, designs already in CT: from the last finished step, the current step ends at the later of today and its planned end; each later step adds its planned days. No First Buy designs launch 8 days after approval.`,
 `The forecast counts only designs already in CT: it shows how many would launch if no new design were created from today. Designs still to be created are not in it.`,
 `Weeks run Sunday to Thursday; Wk 1 starts Sun 6 Dec 2026. Riyadh calendar days.`]},
-ar:{title:"إطلاقات رمضان ٢٠٢٧",daily:"يومًا بيوم، من ٦ ديسمبر إلى ٨ فبراير",eachDay:"كل يوم",running:"المجموع التراكمي",created:"التصاميم المُنشأة",launched:"المُطلقة (متاحة في الموقع)",
+ar:{title:"إطلاقات رمضان ٢٠٢٧",daily:"المجموع التراكمي، من ٦ ديسمبر إلى ٨ فبراير",eachDay:"كل يوم",running:"المجموع التراكمي",created:"التصاميم المُنشأة",launched:"المُطلقة (متاحة في الموقع)",
 wkCreated:"كل أسبوع: المخطط مقابل المُنشأ",wkLaunched:"كل أسبوع: الإطلاق المخطط مقابل المُطلق والمتوقع",designers:"كل مصممة: المُنشأ مقابل المستهدف حتى اليوم",
 steps:"كل خطوة: الأيام المخططة مقابل الفعلية",stepsSub:"أيام تقويمية. الانتظار = بدأت الخطوة ولم تنتهِ ولم تُلغَ.",defs:"التعريفات",
 aya:"إنتاج AYA",sup:"إنتاج المورد",plan:"المخطط",fcst:"المتوقع",fAya:"متوقع AYA",fSup:"متوقع المورد",actual:"الفعلي",today:"اليوم",dueTick:"المستحق حتى اليوم",
@@ -154,7 +153,7 @@ defs_:d=>[`التصاميم المحتسبة: كل تصميم في مجموعة 
 `التوقع يشمل فقط التصاميم الموجودة في CT: كم سيُطلق لو توقف إنشاء التصاميم اليوم. التصاميم التي لم تُنشأ بعد غير محتسبة.`,
 `الأسابيع من الأحد إلى الخميس؛ الأسبوع ١ يبدأ الأحد ٦ ديسمبر ٢٠٢٦. أيام بتوقيت الرياض.`]}};
 
-let L="en",mode="day",D=null;
+let L="en",mode="cum",D=null;
 const $=id=>document.getElementById(id);
 const t=k=>T[L][k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -312,7 +311,6 @@ function drawAll(){if(!D)return;dayChart("fCreated","c");dayChart("fLaunched","l
 const ro=new ResizeObserver(()=>drawAll());["fCreated","fLaunched","fWkC","fWkL"].forEach(i=>ro.observe($(i)));
 
 $("lang").onclick=()=>{L=L==="en"?"ar":"en";try{localStorage.setItem("r27lang",L)}catch(e){}render()};
-$("mode").querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;$("mode").querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o===b));render()});
 try{L=localStorage.getItem("r27lang")||"en"}catch(e){}
 function load(manual){const b=$("reload");if(manual){b.disabled=true;b.textContent=t("reloading")}
   const prev=D&&D.asOf;
