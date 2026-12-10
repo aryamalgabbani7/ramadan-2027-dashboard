@@ -120,6 +120,7 @@ def slim(card):
     return {
         "updatedAt": day(card.get("updatedAt")) and card["updatedAt"]["at"],
         "owner": ((card.get("owner") or {}).get("name") or "").strip(),
+        "owner_id": (card.get("owner") or {}).get("id"),
         "source": card.get("productionSource"),
         "created": day(card.get("createdAt")),
         "approved": day(s.get("approvedAt")),
@@ -138,7 +139,7 @@ r2026 = list_collection(COLL["r2026"])
 fresh = {}
 for row in r2027:
     sku, upd = row["sku"], row["updatedAt"]["at"]
-    if sku in cache and cache[sku].get("updatedAt") == upd:
+    if sku in cache and cache[sku].get("updatedAt") == upd and "owner_id" in cache[sku]:
         fresh[sku] = cache[sku]; continue
     time.sleep(0.55)                      # stay under 120 calls/min
     rec = slim(get(f"/skus/{sku}"))
@@ -242,7 +243,7 @@ for s in SRC:
 names = {k.strip(): v for k, v in plan["names"].items()}
 per = {}
 for x in designs:
-    nm = names.get(x["owner"], "Other")
+    nm = plan.get("owner_ids", {}).get(x.get("owner_id")) or names.get(x["owner"], "Other")
     s = src_of(x)
     p = per.setdefault(nm, {q: {"created": 0, "canceled": 0, "launched": 0} for q in SRC})
     p[s]["created"] += 1
