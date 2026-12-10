@@ -29,6 +29,7 @@ h2{font-size:16px;font-weight:600;margin:0 0 2px}
 .sub{color:var(--mut);font-size:13px}
 .verdict{font-size:17px;margin:4px 0 2px;max-width:70ch}
 .verdict b{font-weight:600}.g{color:var(--ok)}.r{color:var(--bad)}.a{color:var(--late)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
 button.lang,.tog button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
 .tog{display:inline-flex;gap:0}.tog button{border-radius:0}.tog button:first-child{border-start-start-radius:8px;border-end-start-radius:8px}
 .tog button:last-child{border-start-end-radius:8px;border-end-end-radius:8px}.tog button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
@@ -73,7 +74,7 @@ details li{margin:4px 0}.src{font-size:13px;color:var(--mut)}
     <p class="verdict" id="verdict">Loading…</p>
     <div class="sub" id="asof"></div>
   </div>
-  <button class="lang" id="lang">العربية</button>
+  <div class="acts"><button class="lang" id="reload">Refresh</button><button class="lang" id="lang">العربية</button></div>
 </header>
 <div class="card note" id="err"></div>
 
@@ -119,8 +120,8 @@ wkCreated:"Each week: planned vs created",wkLaunched:"Each week: planned launche
 steps:"Each step: planned vs actual days",stepsSub:"Calendar days. Waiting = started the step, not finished yet, not canceled.",defs:"Definitions",
 aya:"By AYA",sup:"By Supplier",plan:"Planned",fcst:"Forecast",fAya:"Forecast By AYA",fSup:"Forecast By Supplier",actual:"Actual",today:"Today",dueTick:"Due by today",
 target:"Target",w12:(a,b)=>`Wave 1 ${a} · Wave 2 ${b}`,createdK:"Created",dueNow:"due by now",launchedK:"Launched",behind:"Behind on creation",ahead:"Ahead on creation",
-sheetOld:"Targets: the target sheet could not be read on this refresh, so the last saved targets are shown.",tSheet:"targets from the sheet",f11:"Forecast live by 11 Jan",f7:"Forecast live by 7 Feb",of:"of",planned:"planned",w1note:"wave 1",canceled:"Canceled",asof:"Data as of",refreshed:"from Collection Studio",
-verdict:(c,dc,l,dl,f,pf)=>`Created ${c} of ${dc} due by today. Launched ${l} of ${dl} due. Forecast live by 11 Jan: ${f} of ${pf} planned.`,
+sheetOld:"Targets: the target sheet could not be read on this refresh, so the last saved targets are shown.",tSheet:"targets from the sheet",last:"Last refreshed",ago:m=>m<1?"just now":m<60?`${m} min ago`:`${Math.floor(m/60)} h ${m%60} min ago`,every:"updates every 15 min",reload:"Refresh",reloading:"Refreshing…",fresh:"Up to date",f11:"Live by 11 Jan if we stop creating today",f7:"Live by 7 Feb if we stop creating today",of:"of",planned:"planned",w1note:"wave 1",canceled:"Canceled",asof:"Data as of",refreshed:"from Collection Studio",
+verdict:(c,dc,l,dl,f,pf)=>`Created ${c} of ${dc} due by today. Launched ${l} of ${dl} due. If we stop creating today, ${f} go live by 11 Jan (plan ${pf}).`,
 stepN:["Created → sample approved","Approved → FB requested","FB requested → FB ordered","FB ordered → FB received"],
 plannedD:"Planned days",finished:"Finished avg",waiting:"Waiting avg",longest:"Longest wait",over:"over plan",none:"—",d:"d",
 wk:"Wk",other:"Other",
@@ -131,15 +132,15 @@ defs_:d=>[`Counted designs: every design in the Collection Studio (CT) collectio
 `Plan: the targets sheet, read on every refresh (Designers and Settings tabs). Each week's target is spread evenly over Sun–Thu. Creation plan ${d.plan.targets.wave1+d.plan.targets.wave2+d.plan.targets.buffer} = ${d.plan.targets.wave1} wave 1 + ${d.plan.targets.wave2} wave 2 + ${d.plan.targets.buffer} buffer for rejected samples. Launch plan = creation day + ${d.plan.lead_days.aya} days (By AYA) or + ${d.plan.lead_days.supplier} days (By Supplier); the buffer is not planned to launch.`,
 `Planned days per step (November tracker averages): By AYA ${d.plan.step_days.aya.join(" / ")}, By Supplier ${d.plan.step_days.supplier.join(" / ")}.`,
 `Forecast, designs already in CT: from the last finished step, the current step ends at the later of today and its planned end; each later step adds its planned days. No First Buy designs launch 8 days after approval.`,
-`Forecast, designs not created yet: the plan's designs due by today but missing are assumed created today; later ones on their planned day; each launches after the lead time. Designs already ahead of plan replace later planned ones.`,
+`The forecast counts only designs already in CT: it shows how many would launch if no new design were created from today. Designs still to be created are not in it.`,
 `Weeks run Sunday to Thursday; Wk 1 starts Sun 6 Dec 2026. Riyadh calendar days.`]},
 ar:{title:"إطلاقات رمضان ٢٠٢٧",daily:"يومًا بيوم، من ٦ ديسمبر إلى ٨ فبراير",eachDay:"كل يوم",running:"المجموع التراكمي",created:"التصاميم المُنشأة",launched:"المُطلقة (متاحة في الموقع)",
 wkCreated:"كل أسبوع: المخطط مقابل المُنشأ",wkLaunched:"كل أسبوع: الإطلاق المخطط مقابل المُطلق والمتوقع",designers:"كل مصممة: المُنشأ مقابل المستهدف حتى اليوم",
 steps:"كل خطوة: الأيام المخططة مقابل الفعلية",stepsSub:"أيام تقويمية. الانتظار = بدأت الخطوة ولم تنتهِ ولم تُلغَ.",defs:"التعريفات",
 aya:"إنتاج AYA",sup:"إنتاج المورد",plan:"المخطط",fcst:"المتوقع",fAya:"متوقع AYA",fSup:"متوقع المورد",actual:"الفعلي",today:"اليوم",dueTick:"المستحق حتى اليوم",
 target:"المستهدف",w12:(a,b)=>`الموجة ١: ${a} · الموجة ٢: ${b}`,createdK:"المُنشأ",dueNow:"المستحق حتى الآن",launchedK:"المُطلق",behind:"متأخر في الإنشاء",ahead:"متقدم في الإنشاء",
-sheetOld:"الأهداف: تعذّرت قراءة ورقة الأهداف في هذا التحديث، فتُعرض آخر أهداف محفوظة.",tSheet:"الأهداف من الورقة",f11:"المتوقع إطلاقه بحلول ١١ يناير",f7:"المتوقع إطلاقه بحلول ٧ فبراير",of:"من",planned:"مخطط",w1note:"الموجة ١",canceled:"ملغي",asof:"البيانات حتى",refreshed:"من Collection Studio",
-verdict:(c,dc,l,dl,f,pf)=>`أُنشئ ${c} من ${dc} مستحقة حتى اليوم. أُطلق ${l} من ${dl} مستحقة. المتوقع إطلاقه بحلول ١١ يناير: ${f} من ${pf} مخطط.`,
+sheetOld:"الأهداف: تعذّرت قراءة ورقة الأهداف في هذا التحديث، فتُعرض آخر أهداف محفوظة.",tSheet:"الأهداف من الورقة",last:"آخر تحديث",ago:m=>m<1?"الآن":m<60?`قبل ${m} دقيقة`:`قبل ${Math.floor(m/60)} س ${m%60} د`,every:"يتحدّث كل ١٥ دقيقة",reload:"تحديث",reloading:"جارٍ التحديث…",fresh:"محدّث",f11:"المُطلق بحلول ١١ يناير إذا توقف الإنشاء اليوم",f7:"المُطلق بحلول ٧ فبراير إذا توقف الإنشاء اليوم",of:"من",planned:"مخطط",w1note:"الموجة ١",canceled:"ملغي",asof:"البيانات حتى",refreshed:"من Collection Studio",
+verdict:(c,dc,l,dl,f,pf)=>`أُنشئ ${c} من ${dc} مستحقة حتى اليوم. أُطلق ${l} من ${dl} مستحقة. إذا توقف الإنشاء اليوم، يُطلق ${f} بحلول ١١ يناير (المخطط ${pf}).`,
 stepN:["الإنشاء ← اعتماد العينة","الاعتماد ← طلب الشراء الأول","طلب الشراء الأول ← أمر الشراء","أمر الشراء ← استلام الشراء الأول"],
 plannedD:"الأيام المخططة",finished:"متوسط المنتهي",waiting:"متوسط الانتظار",longest:"أطول انتظار",over:"تجاوز الخطة",none:"—",d:"ي",
 wk:"أ",other:"أخرى",
@@ -150,7 +151,7 @@ defs_:d=>[`التصاميم المحتسبة: كل تصميم في مجموعة 
 `الخطة: ورقة الأهداف، تُقرأ في كل تحديث. هدف كل أسبوع موزع بالتساوي على الأحد–الخميس. خطة الإنشاء = الموجة ١ + الموجة ٢ + ${nf(d.plan.targets.buffer)} احتياط. خطة الإطلاق ٣٠٠ = يوم الإنشاء + ${d.plan.lead_days.aya} يومًا (AYA) أو + ${d.plan.lead_days.supplier} يومًا (المورد).`,
 `الأيام المخططة لكل خطوة (متوسطات نوفمبر): AYA ${d.plan.step_days.aya.join(" / ")}، المورد ${d.plan.step_days.supplier.join(" / ")}.`,
 `التوقع للتصاميم الموجودة: من آخر خطوة منتهية، تنتهي الخطوة الحالية في اليوم أو في موعدها المخطط أيهما أبعد، وتضيف كل خطوة لاحقة أيامها المخططة.`,
-`التوقع للتصاميم غير المُنشأة بعد: المستحق حتى اليوم والناقص يُفترض إنشاؤه اليوم، والباقي في يومه المخطط، ثم يُطلق بعد مدة التنفيذ.`,
+`التوقع يشمل فقط التصاميم الموجودة في CT: كم سيُطلق لو توقف إنشاء التصاميم اليوم. التصاميم التي لم تُنشأ بعد غير محتسبة.`,
 `الأسابيع من الأحد إلى الخميس؛ الأسبوع ١ يبدأ الأحد ٦ ديسمبر ٢٠٢٦. أيام بتوقيت الرياض.`]}};
 
 let L="en",mode="day",D=null;
@@ -174,7 +175,7 @@ function derive(){
   const S=["aya","supplier"];
   const pc=add(d.plan.create.aya,d.plan.create.supplier),pl=add(d.plan.launch.aya,d.plan.launch.supplier);
   const ac=add(d.actual.created.aya,d.actual.created.supplier),al=add(d.actual.launched.aya,d.actual.launched.supplier);
-  const fc={};S.forEach(s=>fc[s]=add(d.forecast.existing[s],d.forecast.new[s]));
+  const fc={};S.forEach(s=>fc[s]=d.forecast.existing[s].slice());
   const ft=add(fc.aya,fc.supplier);
   const upTo=(a,i)=>sum(a.slice(0,i+1));
   const i11=d.days.indexOf("2027-01-11"),i7=d.days.indexOf("2027-02-07");
@@ -193,7 +194,9 @@ function render(){
   const B=(v,c)=>`<b class="${c}">${nf(v)}</b>`;
   $("verdict").innerHTML=t("verdict")(B(x.created,cls(x.created,x.dueC)),nf(x.dueC),B(x.launched,cls(x.launched,x.dueL)),nf(x.dueL),B(x.f11,cls(x.f11,x.p11)),nf(x.p11));
   const asof=new Date(d.asOf);
-  $("asof").textContent=`${t("asof")} ${asof.toLocaleString(L==="ar"?"ar-SA":"en-GB",{timeZone:"Asia/Riyadh",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} (Riyadh) · ${t("refreshed")}${d.plan.sheet_ok?" · "+t("tSheet"):""}`;
+  const mins=Math.max(0,Math.round((Date.now()-asof.getTime())/60000));
+  $("asof").innerHTML=`<b>${t("last")}: ${esc(asof.toLocaleString(L==="ar"?"ar-SA":"en-GB",{timeZone:"Asia/Riyadh",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}</b> (Riyadh) · ${esc(t("ago")(mins))} · ${esc(t("every"))} · ${esc(t("refreshed"))}${d.plan.sheet_ok?" · "+esc(t("tSheet")):""}`;
+  if(!$("reload").disabled)$("reload").textContent=t("reload");
   const gap=x.dueC-x.created;
   const k=[[t("target"),nf(d.plan.targets.wave1+d.plan.targets.wave2),t("w12")(nf(d.plan.targets.wave1),nf(d.plan.targets.wave2)),""],[t("createdK"),nf(x.created),`${t("dueNow")} ${nf(x.dueC)}`,cls(x.created,x.dueC)],
     [t("launchedK"),nf(x.launched),`${t("dueNow")} ${nf(x.dueL)}`,cls(x.launched,x.dueL)],
@@ -308,8 +311,15 @@ const ro=new ResizeObserver(()=>drawAll());["fCreated","fLaunched","fWkC","fWkL"
 $("lang").onclick=()=>{L=L==="en"?"ar":"en";try{localStorage.setItem("r27lang",L)}catch(e){}render()};
 $("mode").querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;$("mode").querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o===b));render()});
 try{L=localStorage.getItem("r27lang")||"en"}catch(e){}
-fetch("data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;render()})
-  .catch(e=>{$("err").style.display="block";$("err").textContent="Could not load data.json ("+e.message+").";$("verdict").textContent=""});
+function load(manual){const b=$("reload");if(manual){b.disabled=true;b.textContent=t("reloading")}
+  const prev=D&&D.asOf;
+  return fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(j=>{D=j;$("err").style.display="none";b.disabled=false;render();if(manual&&prev===j.asOf){b.textContent=t("fresh");setTimeout(()=>{if(!b.disabled)b.textContent=t("reload")},2500)}})
+  .catch(e=>{b.disabled=false;b.textContent=t("reload");$("err").style.display="block";$("err").textContent="Could not load data.json ("+e.message+").";if(!D)$("verdict").textContent=""});}
+$("reload").onclick=()=>load(true);
+load(false);
+setInterval(()=>{if(document.visibilityState==="visible")load(false)},5*60000);
+setInterval(()=>{if(D)render()},60000);
 }
 </script>
 </body>

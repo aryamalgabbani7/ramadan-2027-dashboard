@@ -2,7 +2,7 @@ name: Refresh dashboard
 
 on:
   schedule:
-    - cron: "7 * * * *"          # every hour at :07 (UTC)
+    - cron: "7,22,37,52 * * * *"   # every 15 min (GitHub may start a few minutes late)
   workflow_dispatch:
   push:
     branches: [main]

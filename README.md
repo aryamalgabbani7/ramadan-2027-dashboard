@@ -4,7 +4,7 @@ A public page that shows whether the 300 new Ramadan 2027 designs are on track: 
 
 - **Data**: Collection Studio (CT) API, designs in the "Ramdan 2027" collection. Counts only; no design codes, titles or images are published.
 - **Targets**: read from the targets Google Sheet on every refresh (Designers and Settings tabs). If the sheet can't be read, the last saved targets (`plan.json`) are used and the page says so.
-- **Refresh**: `.github/workflows/refresh.yml` runs every hour, rebuilds `site/data.json` with `build_data.py`, and deploys `site/` to GitHub Pages.
+- **Refresh**: `.github/workflows/refresh.yml` runs every 15 minutes, rebuilds `site/data.json` with `build_data.py`, and deploys `site/` to GitHub Pages.
 
 ## Secrets (Settings → Secrets and variables → Actions)
 - `CT_API_KEY`: a CT API key with only `skus:read`.
