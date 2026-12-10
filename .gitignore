@@ -1,0 +1,5 @@
+.ct_cache.json
+*_backup*
+lovable_brief.md
+__pycache__/
+.DS_Store

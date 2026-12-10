@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramadan 2027 launches</title>
+<meta name="claude:search" content="A live tracker of new abaya designs planned for Ramadan 2027: how many are created and launched against the weekly plan, with a forecast for each launch date. Charts by day, by week, by designer and by production step, in English or Arabic. A project status dashboard, like a burn-up chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm operations board: the verdict first, then the evidence.
+   IDEA: a production wall chart: plan in grey, what happened in colour, what is coming in tint.
+   PICTURE: the day-by-day burn-up of created and launched designs against the plan.
+   COLOUR and TYPE: white cards on #f4f6fb; violet = By AYA, teal = By Supplier; Fraunces numbers, Inter text.
+   LAYOUT: verdict and KPI row, the two day-by-day charts, weekly pair, designers, steps, notes, definitions. */
+:root{color-scheme:light;
+--bg:light-dark(#f4f6fb,#10141c);--card:light-dark(#fff,#171c26);--line:light-dark(#e3e7f0,#2a3140);
+--ink:light-dark(#1f2937,#e7eaf0);--mut:light-dark(#6b7280,#9aa3b2);--plan:light-dark(#d7dce6,#3a4352);--pline:light-dark(#64748b,#9aa3b2);
+--aya:#8a6bd6;--sup:#1aa3a3;--ayaF:light-dark(#d9cff3,#4b3d78);--supF:light-dark(#b9e5e5,#145f5f);
+--ok:#2f9e6f;--late:#f0a64a;--bad:#e5675c}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+[dir=rtl] body,[dir=rtl] .num{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px) 48px}
+header{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+h1{font:600 clamp(28px,4vw,42px)/1.05 Fraunces,Georgia,serif;margin:0 0 8px;text-wrap:balance}
+h2{font-size:16px;font-weight:600;margin:0 0 2px}
+.sub{color:var(--mut);font-size:13px}
+.verdict{font-size:17px;margin:4px 0 2px;max-width:70ch}
+.verdict b{font-weight:600}.g{color:var(--ok)}.r{color:var(--bad)}.a{color:var(--late)}
+button.lang,.tog button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tog{display:inline-flex;gap:0}.tog button{border-radius:0}.tog button:first-child{border-start-start-radius:8px;border-end-start-radius:8px}
+.tog button:last-child{border-start-end-radius:8px;border-end-end-radius:8px}.tog button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--aya);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.kpi .v{font:600 clamp(28px,3.4vw,38px)/1.1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:13px;color:var(--mut)}.kpi .s{font-size:13px;color:var(--mut);margin-top:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px;margin-top:12px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:5px}
+.legend i.dash{height:0;border-top:2px dashed var(--pline);border-radius:0;vertical-align:3px}
+.fig{position:relative;height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig.wk{height:260px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);font-size:13px;padding:8px 10px;border-radius:8px;line-height:1.45;z-index:9;display:none;max-width:260px}
+.tip b{font-weight:600}
+.ax{fill:var(--mut);font-size:11px}.gl{stroke:var(--line)}
+.drow{display:grid;grid-template-columns:70px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.drow:first-of-type{border-top:0}
+.bar{position:relative;height:22px;background:var(--bg);border-radius:6px;overflow:visible}
+.bar span{position:absolute;top:0;bottom:0;border-radius:4px}
+.bar .tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.drow .n{text-align:end;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.step{border:1px solid var(--line);border-radius:10px;padding:12px}
+.step h3{font-size:13px;font-weight:600;margin:0 0 6px;display:flex;justify-content:space-between;gap:6px}
+.step dl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:0;font-size:13px}.step dt{color:var(--mut)}.step dd{margin:0;text-align:end;font-variant-numeric:tabular-nums}
+.pill{font-size:12px;border-radius:99px;padding:1px 8px;color:#fff;white-space:nowrap}
+.note{border-inline-start:4px solid var(--late);background:light-dark(#fff8ee,#2a2215);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:14px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}
+details li{margin:4px 0}.src{font-size:13px;color:var(--mut)}
+#err{display:none}
+@media(max-width:600px){.drow{grid-template-columns:56px minmax(0,1fr) 78px}.fig{height:210px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1 data-t="title">Ramadan 2027 launches</h1>
+    <p class="verdict" id="verdict">Loading…</p>
+    <div class="sub" id="asof"></div>
+  </div>
+  <button class="lang" id="lang">العربية</button>
+</header>
+<div class="card note" id="err"></div>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="card" id="daily">
+  <div class="head"><h2 data-t="daily">Day by day, 6 Dec to 8 Feb</h2>
+    <div class="tog" id="mode"><button data-m="day" aria-pressed="true" data-t="eachDay">Each day</button><button data-m="cum" aria-pressed="false" data-t="running">Running total</button></div></div>
+  <div class="legend" id="leg1"></div>
+  <h2 style="margin-top:6px" data-t="created">Created</h2>
+  <div class="fig" id="fCreated" style="height:270px"><svg data-top="36"></svg></div>
+  <h2 style="margin-top:14px" data-t="launched">Launched (live on the site)</h2>
+  <div class="fig" id="fLaunched"><svg></svg></div>
+</section>
+
+<section class="grid2">
+  <div class="card" id="wkC"><h2 data-t="wkCreated">Each week: planned vs created</h2><div class="legend" id="leg2"></div><div class="fig wk" id="fWkC"><svg></svg></div></div>
+  <div class="card" id="wkL"><h2 data-t="wkLaunched">Each week: planned launches vs launched + forecast</h2><div class="legend" id="leg3"></div><div class="fig wk" id="fWkL"><svg></svg></div></div>
+</section>
+
+<section class="card" id="designers" style="margin-top:12px">
+  <h2 data-t="designers">Each designer: created vs target to date</h2>
+  <div class="legend" id="leg4"></div>
+  <div id="drows"></div>
+</section>
+
+<section class="card" id="stepsCard" style="margin-top:12px">
+  <h2 data-t="steps">Each step: planned vs actual days</h2>
+  <p class="src" data-t="stepsSub">Calendar days. Waiting = started the step, not finished yet, not canceled.</p>
+  <div class="steps" id="steps"></div>
+</section>
+
+<div id="notes"></div>
+
+<details class="card" id="defs"><summary data-t="defs">Definitions</summary><ul id="defList"></ul></details>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+{
+const T={en:{title:"Ramadan 2027 launches",daily:"Day by day, 6 Dec to 8 Feb",eachDay:"Each day",running:"Running total",created:"Created",launched:"Launched (live on the site)",
+wkCreated:"Each week: planned vs created",wkLaunched:"Each week: planned launches vs launched + forecast",designers:"Each designer: created vs target to date",
+steps:"Each step: planned vs actual days",stepsSub:"Calendar days. Waiting = started the step, not finished yet, not canceled.",defs:"Definitions",
+aya:"By AYA",sup:"By Supplier",plan:"Planned",fcst:"Forecast",fAya:"Forecast By AYA",fSup:"Forecast By Supplier",actual:"Actual",today:"Today",dueTick:"Due by today",
+target:"Target",w12:(a,b)=>`Wave 1 ${a} · Wave 2 ${b}`,createdK:"Created",dueNow:"due by now",launchedK:"Launched",behind:"Behind on creation",ahead:"Ahead on creation",
+sheetOld:"Targets: the target sheet could not be read on this refresh, so the last saved targets are shown.",tSheet:"targets from the sheet",f11:"Forecast live by 11 Jan",f7:"Forecast live by 7 Feb",of:"of",planned:"planned",w1note:"wave 1",canceled:"Canceled",asof:"Data as of",refreshed:"from Collection Studio",
+verdict:(c,dc,l,dl,f,pf)=>`Created ${c} of ${dc} due by today. Launched ${l} of ${dl} due. Forecast live by 11 Jan: ${f} of ${pf} planned.`,
+stepN:["Created → sample approved","Approved → FB requested","FB requested → FB ordered","FB ordered → FB received"],
+plannedD:"Planned days",finished:"Finished avg",waiting:"Waiting avg",longest:"Longest wait",over:"over plan",none:"—",d:"d",
+wk:"Wk",other:"Other",
+misfiled:n=>`${n} design${n>1?"s":""} created since 6 Dec sit in last year's “Ramadan 2026” collection in CT. If they are for Ramadan 2027, move them to “Ramdan 2027” and they will count.`,
+untagged:n=>`${n} design${n>1?"s":""} created since 6 Dec ${n>1?"are":"is"} in no Ramadan collection in CT. If ${n>1?"they are":"it is"} for Ramadan 2027, add ${n>1?"them":"it"} to “Ramdan 2027”.`,
+defs_:d=>[`Counted designs: every design in the Collection Studio (CT) collection “Ramdan 2027”, read through the CT API. Created = the day it was added to CT, canceled ones included (they are shown apart). ${d.counts.designs} designs today.`,
+`Launched = the day CT marks it live on the site (Shopify live, or published if that is empty).`,
+`Plan: the targets sheet, read on every refresh (Designers and Settings tabs). Each week's target is spread evenly over Sun–Thu. Creation plan ${d.plan.targets.wave1+d.plan.targets.wave2+d.plan.targets.buffer} = ${d.plan.targets.wave1} wave 1 + ${d.plan.targets.wave2} wave 2 + ${d.plan.targets.buffer} buffer for rejected samples. Launch plan = creation day + ${d.plan.lead_days.aya} days (By AYA) or + ${d.plan.lead_days.supplier} days (By Supplier); the buffer is not planned to launch.`,
+`Planned days per step (November tracker averages): By AYA ${d.plan.step_days.aya.join(" / ")}, By Supplier ${d.plan.step_days.supplier.join(" / ")}.`,
+`Forecast, designs already in CT: from the last finished step, the current step ends at the later of today and its planned end; each later step adds its planned days. No First Buy designs launch 8 days after approval.`,
+`Forecast, designs not created yet: the plan's designs due by today but missing are assumed created today; later ones on their planned day; each launches after the lead time. Designs already ahead of plan replace later planned ones.`,
+`Weeks run Sunday to Thursday; Wk 1 starts Sun 6 Dec 2026. Riyadh calendar days.`]},
+ar:{title:"إطلاقات رمضان ٢٠٢٧",daily:"يومًا بيوم، من ٦ ديسمبر إلى ٨ فبراير",eachDay:"كل يوم",running:"المجموع التراكمي",created:"التصاميم المُنشأة",launched:"المُطلقة (متاحة في الموقع)",
+wkCreated:"كل أسبوع: المخطط مقابل المُنشأ",wkLaunched:"كل أسبوع: الإطلاق المخطط مقابل المُطلق والمتوقع",designers:"كل مصممة: المُنشأ مقابل المستهدف حتى اليوم",
+steps:"كل خطوة: الأيام المخططة مقابل الفعلية",stepsSub:"أيام تقويمية. الانتظار = بدأت الخطوة ولم تنتهِ ولم تُلغَ.",defs:"التعريفات",
+aya:"إنتاج AYA",sup:"إنتاج المورد",plan:"المخطط",fcst:"المتوقع",fAya:"متوقع AYA",fSup:"متوقع المورد",actual:"الفعلي",today:"اليوم",dueTick:"المستحق حتى اليوم",
+target:"المستهدف",w12:(a,b)=>`الموجة ١: ${a} · الموجة ٢: ${b}`,createdK:"المُنشأ",dueNow:"المستحق حتى الآن",launchedK:"المُطلق",behind:"متأخر في الإنشاء",ahead:"متقدم في الإنشاء",
+sheetOld:"الأهداف: تعذّرت قراءة ورقة الأهداف في هذا التحديث، فتُعرض آخر أهداف محفوظة.",tSheet:"الأهداف من الورقة",f11:"المتوقع إطلاقه بحلول ١١ يناير",f7:"المتوقع إطلاقه بحلول ٧ فبراير",of:"من",planned:"مخطط",w1note:"الموجة ١",canceled:"ملغي",asof:"البيانات حتى",refreshed:"من Collection Studio",
+verdict:(c,dc,l,dl,f,pf)=>`أُنشئ ${c} من ${dc} مستحقة حتى اليوم. أُطلق ${l} من ${dl} مستحقة. المتوقع إطلاقه بحلول ١١ يناير: ${f} من ${pf} مخطط.`,
+stepN:["الإنشاء ← اعتماد العينة","الاعتماد ← طلب الشراء الأول","طلب الشراء الأول ← أمر الشراء","أمر الشراء ← استلام الشراء الأول"],
+plannedD:"الأيام المخططة",finished:"متوسط المنتهي",waiting:"متوسط الانتظار",longest:"أطول انتظار",over:"تجاوز الخطة",none:"—",d:"ي",
+wk:"أ",other:"أخرى",
+misfiled:n=>`${n} تصميم أُنشئ منذ ٦ ديسمبر موجود في مجموعة العام الماضي “Ramadan 2026” في CT. إذا كان لرمضان ٢٠٢٧، انقليه إلى “Ramdan 2027” ليُحتسب.`,
+untagged:n=>`${n} تصميم أُنشئ منذ ٦ ديسمبر ليس في أي مجموعة رمضان في CT. إذا كان لرمضان ٢٠٢٧، أضيفيه إلى “Ramdan 2027”.`,
+defs_:d=>[`التصاميم المحتسبة: كل تصميم في مجموعة “Ramdan 2027” في Collection Studio (CT)، مقروءة عبر واجهة CT. المُنشأ = يوم إضافته إلى CT، ويشمل الملغي (يُعرض منفصلًا). العدد اليوم ${d.counts.designs}.`,
+`المُطلق = اليوم الذي يُظهره CT متاحًا في الموقع.`,
+`الخطة: ورقة الأهداف، تُقرأ في كل تحديث. هدف كل أسبوع موزع بالتساوي على الأحد–الخميس. خطة الإنشاء = الموجة ١ + الموجة ٢ + ${nf(d.plan.targets.buffer)} احتياط. خطة الإطلاق ٣٠٠ = يوم الإنشاء + ${d.plan.lead_days.aya} يومًا (AYA) أو + ${d.plan.lead_days.supplier} يومًا (المورد).`,
+`الأيام المخططة لكل خطوة (متوسطات نوفمبر): AYA ${d.plan.step_days.aya.join(" / ")}، المورد ${d.plan.step_days.supplier.join(" / ")}.`,
+`التوقع للتصاميم الموجودة: من آخر خطوة منتهية، تنتهي الخطوة الحالية في اليوم أو في موعدها المخطط أيهما أبعد، وتضيف كل خطوة لاحقة أيامها المخططة.`,
+`التوقع للتصاميم غير المُنشأة بعد: المستحق حتى اليوم والناقص يُفترض إنشاؤه اليوم، والباقي في يومه المخطط، ثم يُطلق بعد مدة التنفيذ.`,
+`الأسابيع من الأحد إلى الخميس؛ الأسبوع ١ يبدأ الأحد ٦ ديسمبر ٢٠٢٦. أيام بتوقيت الرياض.`]}};
+
+let L="en",mode="day",D=null;
+const $=id=>document.getElementById(id);
+const t=k=>T[L][k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf=v=>new Intl.NumberFormat(L==="ar"?"ar-SA":"en-US",{maximumFractionDigits:0}).format(Math.round(v));
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const add=(a,b)=>a.map((v,i)=>v+b[i]);
+const cum=a=>{let s=0;return a.map(v=>s+=v)};
+const MON={en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]};
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return{y,m,d}};
+const dl=s=>{const p=pd(s);return `${nf(p.d)} ${MON[L][p.m-1]}`};
+const tip=$("tip");
+function showTip(e,html){tip.innerHTML=html;tip.style.display="block";const w=tip.offsetWidth,h=tip.offsetHeight;
+  let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=Math.max(8,x)+"px";tip.style.top=Math.max(8,y)+"px"}
+const hideTip=()=>tip.style.display="none";
+
+function derive(){
+  const d=D,n=d.days.length,ti=d.days.indexOf(d.today)>=0?d.days.indexOf(d.today):(d.today<d.days[0]?-1:n-1);
+  const S=["aya","supplier"];
+  const pc=add(d.plan.create.aya,d.plan.create.supplier),pl=add(d.plan.launch.aya,d.plan.launch.supplier);
+  const ac=add(d.actual.created.aya,d.actual.created.supplier),al=add(d.actual.launched.aya,d.actual.launched.supplier);
+  const fc={};S.forEach(s=>fc[s]=add(d.forecast.existing[s],d.forecast.new[s]));
+  const ft=add(fc.aya,fc.supplier);
+  const upTo=(a,i)=>sum(a.slice(0,i+1));
+  const i11=d.days.indexOf("2027-01-11"),i7=d.days.indexOf("2027-02-07");
+  const launched=sum(al);
+  return{n,ti,S,pc,pl,ac,al,fc,ft,dueC:upTo(pc,ti),dueL:upTo(pl,ti),created:sum(ac),launched,
+    canceled:sum(d.actual.canceled.aya)+sum(d.actual.canceled.supplier),
+    f11:launched+upTo(ft,i11),f7:launched+upTo(ft,i7),p11:upTo(pl,i11),p7:upTo(pl,i7)};
+}
+
+function render(){
+  const d=D,x=derive();
+  document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $("lang").textContent=L==="en"?"العربية":"English";
+  const cls=(a,b)=>a>=b-0.5?"g":"r";
+  const B=(v,c)=>`<b class="${c}">${nf(v)}</b>`;
+  $("verdict").innerHTML=t("verdict")(B(x.created,cls(x.created,x.dueC)),nf(x.dueC),B(x.launched,cls(x.launched,x.dueL)),nf(x.dueL),B(x.f11,cls(x.f11,x.p11)),nf(x.p11));
+  const asof=new Date(d.asOf);
+  $("asof").textContent=`${t("asof")} ${asof.toLocaleString(L==="ar"?"ar-SA":"en-GB",{timeZone:"Asia/Riyadh",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} (Riyadh) · ${t("refreshed")}${d.plan.sheet_ok?" · "+t("tSheet"):""}`;
+  const gap=x.dueC-x.created;
+  const k=[[t("target"),nf(d.plan.targets.wave1+d.plan.targets.wave2),t("w12")(nf(d.plan.targets.wave1),nf(d.plan.targets.wave2)),""],[t("createdK"),nf(x.created),`${t("dueNow")} ${nf(x.dueC)}`,cls(x.created,x.dueC)],
+    [t("launchedK"),nf(x.launched),`${t("dueNow")} ${nf(x.dueL)}`,cls(x.launched,x.dueL)],
+    [gap>0.5?t("behind"):t("ahead"),nf(Math.abs(gap)),`${nf(x.dueC)} − ${nf(x.created)}`,gap>0.5?"r":"g"],
+    [t("f11"),nf(x.f11),`${t("of")} ${nf(x.p11)} ${t("planned")} · ${t("w1note")} = ${nf(d.plan.targets.wave1)}`,cls(x.f11,x.p11)],[t("f7"),nf(x.f7),`${t("of")} ${nf(x.p7)} ${t("planned")}`,cls(x.f7,x.p7)],
+    [t("canceled"),nf(x.canceled),"",x.canceled?"a":""]];
+  $("kpis").innerHTML=k.map(r=>`<div class="card kpi"><div class="l">${esc(r[0])}</div><div class="v num ${r[3]}">${r[1]}</div><div class="s">${esc(r[2])}</div></div>`).join("");
+  const lg=items=>items.map(([c,l,dash])=>`<span><i class="${dash?"dash":""}" style="${dash?"":"background:"+c}"></i>${esc(l)}</span>`).join("");
+  $("leg1").innerHTML=mode==="day"?lg([["var(--plan)",t("plan")],["var(--aya)",t("aya")],["var(--sup)",t("sup")],["var(--ayaF)",t("fAya")],["var(--supF)",t("fSup")]])
+    :lg([["",t("plan"),1],["var(--ink)",t("actual")],["var(--late)",t("fcst")]]);
+  $("leg2").innerHTML=lg([["var(--plan)",t("plan")],["var(--aya)",t("aya")],["var(--sup)",t("sup")]]);
+  $("leg3").innerHTML=lg([["var(--plan)",t("plan")],["var(--aya)",t("aya")],["var(--sup)",t("sup")],["var(--ayaF)",t("fAya")],["var(--supF)",t("fSup")]]);
+  $("leg4").innerHTML=lg([["var(--aya)",t("aya")],["var(--sup)",t("sup")],["var(--ink)",t("dueTick")]]);
+  drawAll();
+  // designers
+  const mx=Math.max(...d.designers.map(r=>Math.max(r.aya.target+r.supplier.target,r.aya.created+r.supplier.created)),1);
+  $("drows").innerHTML=d.designers.map(r=>{const nm=r.name==="Other"?t("other"):r.name,ca=r.aya.created,cs=r.supplier.created,due=r.aya.due+r.supplier.due,tg=r.aya.target+r.supplier.target;
+    const p=v=>(100*v/mx).toFixed(2)+"%";
+    return `<div class="drow" data-tip="${esc(`<b>${esc(nm)}</b><br>${t("aya")}: ${nf(ca)} / ${t("dueNow")} ${nf(r.aya.due)} · ${t("target")} ${nf(r.aya.target)}<br>${t("sup")}: ${nf(cs)} / ${t("dueNow")} ${nf(r.supplier.due)} · ${t("target")} ${nf(r.supplier.target)}`)}">
+      <div>${esc(nm)}</div><div class="bar"><span style="inset-inline-start:0;width:${p(tg)};background:var(--plan);opacity:.55"></span>
+      <span style="inset-inline-start:0;width:${p(ca)};background:var(--aya)"></span><span style="inset-inline-start:calc(${p(ca)} + ${ca?2:0}px);width:${p(cs)};background:var(--sup)"></span>
+      <i class="tick" style="inset-inline-start:${p(due)}"></i></div>
+      <div class="n"><b class="${cls(ca+cs,due)}">${nf(ca+cs)}</b> / ${nf(due)} · ${nf(tg)}</div></div>`}).join("");
+  document.querySelectorAll(".drow").forEach(e=>{e.onmousemove=ev=>showTip(ev,e.dataset.tip);e.onmouseleave=hideTip});
+  // steps
+  const pill=v=>v==null?"":`<span class="pill" style="background:${v<=30?"var(--ok)":v<=55?"var(--late)":"var(--bad)"}">${nf(v)}% ${t("over")}</span>`;
+  const dd=(v,n)=>v==null?t("none"):`${v.toLocaleString(L==="ar"?"ar-SA":"en-US")}${t("d")} <span class="src">(${nf(n)})</span>`;
+  $("steps").innerHTML=d.steps.map(s=>`<div class="step"><h3><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--${s.source==="aya"?"aya":"sup"});margin-inline-end:6px"></i>${esc(t(s.source==="aya"?"aya":"sup"))} · ${nf(s.step)}. ${esc(t("stepN")[s.step-1])}</span></h3>
+    <dl><dt>${t("plannedD")}</dt><dd>${s.planned.toLocaleString(L==="ar"?"ar-SA":"en-US")}${t("d")}</dd><dt>${t("finished")}</dt><dd>${dd(s.finished_avg,s.finished_n)}</dd>
+    <dt>${t("waiting")}</dt><dd>${dd(s.waiting_avg,s.waiting_n)}</dd><dt>${t("longest")}</dt><dd>${s.longest_wait==null?t("none"):nf(s.longest_wait)+t("d")}</dd></dl>
+    <div style="margin-top:6px">${pill(s.over_pct)}</div></div>`).join("");
+  // notes
+  const c=d.counts;let h="";
+  if(c.possible_misfiled>0)h+=`<div class="note">${esc(t("misfiled")(nf(c.possible_misfiled)))}</div>`;
+  if(!d.plan.sheet_ok)h+=`<div class="note">${esc(t("sheetOld"))}</div>`;
+  $("notes").innerHTML=h;
+  $("defList").innerHTML=t("defs_")(d).map(s=>`<li>${esc(s)}</li>`).join("");
+}
+
+// ---------- charts ----------
+function frame(svg){const W=svg.clientWidth,H=svg.clientHeight,rtl=L==="ar";const m={t:svg.dataset.top?+svg.dataset.top:10,r:rtl?34:8,b:24,l:rtl?8:34};return{W,H,m,iw:W-m.l-m.r,ih:H-m.t-m.b,rtl}}
+function yAxis(f,max){const step=niceStep(max);let g="";for(let v=0;v<=max+1e-9;v+=step){const y=f.m.t+f.ih-(v/max)*f.ih;
+  g+=`<line class="gl" x1="${f.m.l}" x2="${f.m.l+f.iw}" y1="${y}" y2="${y}"/><text class="ax" x="${f.rtl?f.m.l+f.iw+4:f.m.l-6}" y="${y+4}" text-anchor="${f.rtl?"start":"end"}">${nf(v)}</text>`}return g}
+function niceStep(max){const raw=max/4,p=10**Math.floor(Math.log10(raw||1)),n=raw/p;return(n<=1?1:n<=2?2:n<=5?5:10)*p}
+function niceMax(v){const s=niceStep(v||1);return Math.ceil((v||1)/s)*s}
+
+function dayChart(id,kind){
+  const svg=$(id).querySelector("svg"),f=frame(svg),d=D,x=derive(),n=x.n;
+  if(f.iw<40)return;
+  const xs=i=>f.rtl?f.m.l+f.iw-(i+1)*f.iw/n:f.m.l+i*f.iw/n,bw=Math.max(1,f.iw/n-1);
+  const plan=kind==="c"?x.pc:x.pl,actA=d.actual[kind==="c"?"created":"launched"].aya,actS=d.actual[kind==="c"?"created":"launched"].supplier;
+  const fA=kind==="l"?x.fc.aya:Array(n).fill(0),fS=kind==="l"?x.fc.supplier:Array(n).fill(0);
+  let g="",max;
+  if(mode==="day"){
+    max=niceMax(Math.max(...plan,...actA.map((v,i)=>v+actS[i]+fA[i]+fS[i])));
+    const Y=v=>f.ih*v/max;g+=yAxis(f,max);
+    for(let i=0;i<n;i++){const x0=xs(i)+.5,base=f.m.t+f.ih;
+      if(plan[i])g+=`<rect x="${x0}" width="${bw}" y="${base-Y(plan[i])}" height="${Y(plan[i])}" fill="var(--plan)" rx="1.5"/>`;
+      const w2=bw*0.6,x2=x0+(bw-w2)/2;let y=base;
+      [[actA[i],"var(--aya)"],[actS[i],"var(--sup)"],[fA[i],"var(--ayaF)"],[fS[i],"var(--supF)"]].forEach(([v,c])=>{if(v>0){const h=Y(v);g+=`<rect x="${x2}" width="${w2}" y="${y-h}" height="${Math.max(0,h-(y<base?1:0))}" fill="${c}" rx="1.5"/>`;y-=h}})}
+  }else{
+    const cp=cum(plan),ca=cum(add(actA,actS)),cf=cum(add(fA,fS));
+    const actLine=ca.slice(0,x.ti+1),fcLine=kind==="l"?ca.map((v,i)=>i<x.ti?null:ca[Math.min(i,x.ti)]+cf[i]):[];
+    max=niceMax(Math.max(cp[n-1],...ca,...fcLine.filter(v=>v!=null)));
+    g+=yAxis(f,max);const Y=v=>f.m.t+f.ih-f.ih*v/max,X=i=>xs(i)+f.iw/n/2;
+    const path=(a,st)=>{let p="";a.forEach((v,i)=>{if(v==null)return;p+=(p?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)});return `<path d="${p}" fill="none" ${st}/>`};
+    g+=path(cp,`stroke="var(--pline)" stroke-width="2" stroke-dasharray="5 4"`);
+    if(kind==="l")g+=path(fcLine,`stroke="var(--late)" stroke-width="2" stroke-dasharray="5 4"`);
+    g+=path(actLine,`stroke="var(--ink)" stroke-width="2.5"`);
+    if(x.ti>=0){const i=x.ti;g+=`<circle cx="${X(i)}" cy="${Y(ca[i])}" r="4.5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>`}
+  }
+  // markers
+  const marks=[...d.plan.key_dates.map(k=>({day:k.day,lab:L==="ar"?k.ar:k.en,c:"var(--pline)"})),{day:d.today,lab:t("today"),c:"var(--bad)"}];
+  marks.forEach((m,j)=>{const i=d.days.indexOf(m.day);if(i<0)return;const xx=xs(i)+f.iw/n/2;
+    g+=`<line x1="${xx}" x2="${xx}" y1="${f.m.t}" y2="${f.m.t+f.ih}" stroke="${m.c}" stroke-width="${m.lab===t("today")?1.5:1}" stroke-dasharray="${m.lab===t("today")?"":"2 3"}"/>`;
+    if(f.W>520&&kind==="c")g+=`<text class="ax" x="${xx+(f.rtl?-3:3)}" y="${f.m.t-24+(j%2)*12}" text-anchor="start" style="fill:${m.c}" direction="${f.rtl?"rtl":"ltr"}">${esc(m.lab)}</text>`});
+  // x labels: first day of each week
+  for(let i=0;i<n;i+=7){if(f.W<520&&(i/7)%2)continue;g+=`<text class="ax" x="${xs(i)+(f.rtl?f.iw/n:0)}" y="${f.H-6}" text-anchor="${f.rtl?"end":"start"}">${esc(dl(d.days[i]))}</text>`}
+  // hover
+  for(let i=0;i<n;i++)g+=`<rect class="hit" data-i="${i}" x="${xs(i)}" width="${f.iw/n}" y="${f.m.t}" height="${f.ih}" fill="transparent"/>`;
+  svg.innerHTML=g;
+  svg.querySelectorAll(".hit").forEach(r=>{r.onmousemove=ev=>{const i=+r.dataset.i;const c=v=>nf(v);
+    let h=`<b>${esc(dl(d.days[i]))}</b><br>`;
+    if(mode==="day"){h+=`${t("plan")}: ${(plan[i]).toFixed(1)}<br>${t("aya")}: ${c(actA[i])} · ${t("sup")}: ${c(actS[i])}`;if(kind==="l"&&(fA[i]+fS[i])>0)h+=`<br>${t("fcst")}: ${(fA[i]+fS[i]).toFixed(1)}`}
+    else{const cp=cum(plan),ca=cum(add(actA,actS)),cf=cum(add(fA,fS));h+=`${t("plan")}: ${c(cp[i])}`;if(i<=x.ti)h+=`<br>${t("actual")}: ${c(ca[i])}`;if(kind==="l"&&i>=x.ti)h+=`<br>${t("fcst")}: ${c(ca[Math.min(i,x.ti)]+cf[i])}`}
+    showTip(ev,h)};r.onmouseleave=hideTip});
+}
+
+function weekChart(id,kind){
+  const svg=$(id).querySelector("svg"),f=frame(svg),d=D,x=derive(),n=x.n,nw=Math.ceil(n/7);
+  if(f.iw<40)return;
+  const wk=a=>Array.from({length:nw},(_,w)=>sum(a.slice(w*7,w*7+7)));
+  const plan=wk(kind==="c"?x.pc:x.pl),A=wk(d.actual[kind==="c"?"created":"launched"].aya),S=wk(d.actual[kind==="c"?"created":"launched"].supplier);
+  const FA=kind==="l"?wk(x.fc.aya):A.map(()=>0),FS=kind==="l"?wk(x.fc.supplier):A.map(()=>0);
+  const max=niceMax(Math.max(...plan,...A.map((v,i)=>v+S[i]+FA[i]+FS[i])));
+  let g=yAxis(f,max);const Y=v=>f.ih*v/max,gw=f.iw/nw,base=f.m.t+f.ih;
+  const xw=w=>f.rtl?f.m.l+f.iw-(w+1)*gw:f.m.l+w*gw;
+  for(let w=0;w<nw;w++){const x0=xw(w),bw=Math.min(28,gw*0.36),px=x0+gw/2-bw-1,ax=x0+gw/2+1;
+    const [p1,p2]=f.rtl?[ax,px]:[px,ax];
+    g+=`<rect x="${p1}" width="${bw}" y="${base-Y(plan[w])}" height="${Y(plan[w])}" fill="var(--plan)" rx="3"/>`;
+    let y=base;[[A[w],"var(--aya)"],[S[w],"var(--sup)"],[FA[w],"var(--ayaF)"],[FS[w],"var(--supF)"]].forEach(([v,c])=>{if(v>0){const h=Y(v);g+=`<rect x="${p2}" width="${bw}" y="${y-h}" height="${Math.max(0,h-(y<base?2:0))}" fill="${c}" rx="3"/>`;y-=h}});
+    g+=`<text class="ax" x="${x0+gw/2}" y="${f.H-6}" text-anchor="middle">${t("wk")} ${nf(w+1)}</text>`;
+    g+=`<rect class="hit" data-w="${w}" x="${x0}" width="${gw}" y="${f.m.t}" height="${f.ih}" fill="transparent"/>`}
+  svg.innerHTML=g;
+  svg.querySelectorAll(".hit").forEach(r=>{r.onmousemove=ev=>{const w=+r.dataset.w,s=d.days[w*7],e=d.days[Math.min(n-1,w*7+4)];
+    let h=`<b>${t("wk")} ${nf(w+1)} · ${esc(dl(s))}–${esc(dl(e))}</b><br>${t("plan")}: ${nf(plan[w])}<br>${t("aya")}: ${nf(A[w])} · ${t("sup")}: ${nf(S[w])}`;
+    if(kind==="l"&&FA[w]+FS[w]>0)h+=`<br>${t("fcst")}: ${nf(FA[w]+FS[w])} (${t("aya")} ${nf(FA[w])} · ${t("sup")} ${nf(FS[w])})`;showTip(ev,h)};r.onmouseleave=hideTip});
+}
+function drawAll(){if(!D)return;dayChart("fCreated","c");dayChart("fLaunched","l");weekChart("fWkC","c");weekChart("fWkL","l")}
+const ro=new ResizeObserver(()=>drawAll());["fCreated","fLaunched","fWkC","fWkL"].forEach(i=>ro.observe($(i)));
+
+$("lang").onclick=()=>{L=L==="en"?"ar":"en";try{localStorage.setItem("r27lang",L)}catch(e){}render()};
+$("mode").querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;$("mode").querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o===b));render()});
+try{L=localStorage.getItem("r27lang")||"en"}catch(e){}
+fetch("data.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;render()})
+  .catch(e=>{$("err").style.display="block";$("err").textContent="Could not load data.json ("+e.message+").";$("verdict").textContent=""});
+}
+</script>
+</body>
+</html>

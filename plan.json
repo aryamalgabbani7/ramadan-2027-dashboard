@@ -1,0 +1,491 @@
+{
+ "source": "Google Sheet 'Ramadan 2027 launches: weekly design targets' (Designers tab), v3 40% By AYA / 60% By Supplier, 10 Dec 2026",
+ "week1_start": "2026-12-06",
+ "n_weeks": 10,
+ "range_end": "2027-02-08",
+ "lead_days": {
+  "aya": 22,
+  "supplier": 14
+ },
+ "step_days": {
+  "aya": [
+   7.7,
+   1.1,
+   2.4,
+   10.3
+  ],
+  "supplier": [
+   2.4,
+   1.7,
+   2.5,
+   7.3
+  ]
+ },
+ "no_fb_days_after_approval": 8,
+ "targets": {
+  "wave1": 150,
+  "wave2": 150,
+  "buffer": 30
+ },
+ "key_dates": [
+  {
+   "day": "2026-12-20",
+   "en": "Last wave 1 By AYA design",
+   "ar": "آخر تصميم للموجة ١ (AYA)"
+  },
+  {
+   "day": "2026-12-28",
+   "en": "Last wave 1 By Supplier design",
+   "ar": "آخر تصميم للموجة ١ (المورد)"
+  },
+  {
+   "day": "2027-01-11",
+   "en": "Wave 1 live",
+   "ar": "إطلاق الموجة ١"
+  },
+  {
+   "day": "2027-01-15",
+   "en": "Plan PO",
+   "ar": "أمر الشراء"
+  },
+  {
+   "day": "2027-02-08",
+   "en": "Ramadan",
+   "ar": "رمضان"
+  }
+ ],
+ "names": {
+  "Amal Alsaidan": "Amal",
+  "ghada": "Ghada",
+  "Latifa": "Latifa",
+  "shahad": "Shahd",
+  "Zahrah Alshuraim": "Zahra"
+ },
+ "rows": [
+  {
+   "designer": "Ghada",
+   "source": "aya",
+   "wave": "Wave 1",
+   "weeks": [
+    8,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Ghada",
+   "source": "supplier",
+   "wave": "Wave 1",
+   "weeks": [
+    7,
+    8,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Ghada",
+   "source": "aya",
+   "wave": "Wave 2",
+   "weeks": [
+    0,
+    0,
+    9,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Ghada",
+   "source": "supplier",
+   "wave": "Wave 2",
+   "weeks": [
+    0,
+    0,
+    0,
+    12,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Ghada",
+   "source": "supplier",
+   "wave": "Buffer",
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Shahd",
+   "source": "aya",
+   "wave": "Wave 1",
+   "weeks": [
+    8,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Shahd",
+   "source": "supplier",
+   "wave": "Wave 1",
+   "weeks": [
+    7,
+    8,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Shahd",
+   "source": "aya",
+   "wave": "Wave 2",
+   "weeks": [
+    0,
+    0,
+    9,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Shahd",
+   "source": "supplier",
+   "wave": "Wave 2",
+   "weeks": [
+    0,
+    0,
+    0,
+    12,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Shahd",
+   "source": "supplier",
+   "wave": "Buffer",
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Amal",
+   "source": "aya",
+   "wave": "Wave 1",
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Amal",
+   "source": "supplier",
+   "wave": "Wave 1",
+   "weeks": [
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Amal",
+   "source": "aya",
+   "wave": "Wave 2",
+   "weeks": [
+    0,
+    0,
+    9,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Amal",
+   "source": "supplier",
+   "wave": "Wave 2",
+   "weeks": [
+    0,
+    0,
+    0,
+    12,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Amal",
+   "source": "supplier",
+   "wave": "Buffer",
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Latifa",
+   "source": "aya",
+   "wave": "Wave 1",
+   "weeks": [
+    7,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Latifa",
+   "source": "supplier",
+   "wave": "Wave 1",
+   "weeks": [
+    8,
+    7,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Latifa",
+   "source": "aya",
+   "wave": "Wave 2",
+   "weeks": [
+    0,
+    0,
+    9,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Latifa",
+   "source": "supplier",
+   "wave": "Wave 2",
+   "weeks": [
+    0,
+    0,
+    0,
+    12,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Latifa",
+   "source": "supplier",
+   "wave": "Buffer",
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Zahra",
+   "source": "aya",
+   "wave": "Wave 1",
+   "weeks": [
+    7,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Zahra",
+   "source": "supplier",
+   "wave": "Wave 1",
+   "weeks": [
+    8,
+    7,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Zahra",
+   "source": "aya",
+   "wave": "Wave 2",
+   "weeks": [
+    0,
+    0,
+    9,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Zahra",
+   "source": "supplier",
+   "wave": "Wave 2",
+   "weeks": [
+    0,
+    0,
+    0,
+    12,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "designer": "Zahra",
+   "source": "supplier",
+   "wave": "Buffer",
+   "weeks": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

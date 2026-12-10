@@ -1,0 +1,63 @@
+name: Refresh dashboard
+
+on:
+  schedule:
+    - cron: "7 * * * *"          # every hour at :07 (UTC)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/index.html", "build_data.py", ".github/workflows/refresh.yml"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Google auth (only used with a service account)
+        run: pip install --quiet google-auth requests
+
+      - name: Restore CT cache
+        uses: actions/cache@v4
+        with:
+          path: .ct_cache.json
+          key: ct-cache-${{ github.run_id }}
+          restore-keys: ct-cache-
+
+      - name: Build data.json from CT and the target sheet
+        env:
+          CT_API_KEY: ${{ secrets.CT_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: python build_data.py
+
+      - name: Save the data (keeps the hourly schedule active)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data.json plan.json
+          git diff --cached --quiet || git commit -m "Refresh data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
