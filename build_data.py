@@ -90,7 +90,7 @@ calls = 0
 
 def get(path):
     global calls
-    for attempt in range(3):
+    for attempt in range(6):
         calls += 1
         req = urllib.request.Request(BASE + path, headers={"X-Api-Key": KEY})
         try:
@@ -99,8 +99,14 @@ def get(path):
         except urllib.error.HTTPError as e:
             if e.code == 429:
                 time.sleep(61); continue
+            if e.code >= 500:
+                time.sleep(20 * (attempt + 1)); continue
             raise SystemExit(f"CT API {e.code} on {path}: {e.read().decode()[:200]}")
-    raise SystemExit("CT API kept rate-limiting")
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            # network hiccup on the runner (e.g. DNS lookup failed): wait and retry
+            print(f"CT network error ({e}); retry {attempt + 1}/5", flush=True)
+            time.sleep(20 * (attempt + 1))
+    raise SystemExit("CT API unreachable after retries")
 
 def list_collection(cid):
     out, cur = [], None
