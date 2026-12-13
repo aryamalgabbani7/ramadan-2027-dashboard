@@ -1,0 +1,50 @@
+# GitHub's own timer (the cron in refresh.yml) skips most runs, so this job
+# keeps time itself: it starts "Refresh dashboard" every 15 minutes for about
+# 5.5 hours, then starts a fresh copy of itself before it stops.
+# The hourly cron below only restarts it if the chain ever breaks.
+name: Refresh timer
+
+on:
+  workflow_dispatch:
+    inputs:
+      handover:
+        description: "Started by the previous timer (skip the duplicate check)"
+        default: "no"
+  schedule:
+    - cron: "41 * * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Stop if another timer is already running
+        id: check
+        if: inputs.handover != 'yes'
+        run: |
+          others=$(gh run list -R "$REPO" --workflow ticker.yml --status in_progress \
+                   --json databaseId --jq "[.[] | select(.databaseId != ${{ github.run_id }})] | length")
+          if [ "$others" != "0" ]; then
+            echo "Another timer is running; this one exits."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Start a refresh every 15 minutes
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          end=$(( $(date +%s) + 330*60 ))
+          while [ $(date +%s) -lt $end ]; do
+            gh workflow run refresh.yml -R "$REPO" || echo "::warning::could not start a refresh"
+            sleep 900
+          done
+
+      - name: Hand over to a fresh timer
+        if: steps.check.outputs.skip != 'true'
+        run: gh workflow run ticker.yml -R "$REPO" -f handover=yes
