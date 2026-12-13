@@ -1,8 +1,7 @@
 name: Refresh dashboard
 
 on:
-  schedule:
-    - cron: "7,22,37,52 * * * *"   # backup only: GitHub skips most of these; ticker.yml starts this every 15 min
+  # started every 15 min by ticker.yml (GitHub's own cron skipped most runs)
   workflow_dispatch:
   push:
     branches: [main]
@@ -62,13 +61,27 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - id: deploy
+      # GitHub sometimes answers "try again later" when publishes come close
+      # together, so wait and try up to three more times.
+      - id: d1
         uses: actions/deploy-pages@v4
         continue-on-error: true
-      - if: steps.deploy.outcome == 'failure'
-        run: sleep 30
-      - id: retry
-        if: steps.deploy.outcome == 'failure'
+      - if: steps.d1.outcome == 'failure'
+        run: sleep 60
+      - id: d2
+        if: steps.d1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.d2.outcome == 'failure'
+        run: sleep 120
+      - id: d3
+        if: steps.d2.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.d3.outcome == 'failure'
+        run: sleep 240
+      - id: deploy
+        if: steps.d3.outcome == 'failure'
         uses: actions/deploy-pages@v4
